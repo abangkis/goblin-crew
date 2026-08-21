@@ -60,6 +60,18 @@ You may write the task in any language. The skill instructions are in English, b
 - One authoritative final readback instead of repeated polling.
 - Leaf subagents that do not recursively delegate.
 
+## Switching Coordination Skills
+
+The recommended practice is to start a new Codex task when switching between [Goblin Mini](https://github.com/abangkis/goblin-mini) and [Goblin Crew](https://github.com/abangkis/goblin-crew). A fresh task gives the new skill a clean coordination context and makes its routing decisions easier to understand.
+
+Switching skills inside an existing task is still possible: explicitly invoke the desired skill in a later prompt. Be aware that:
+
+- The main task model does not change automatically.
+- Existing context, evidence, and earlier routing decisions remain in the task and may influence the new route.
+- Invoking both skills in the same prompt can create ambiguous routing because their policies overlap but select different Scout and Smart Worker configurations.
+
+Use only one coordination skill per prompt. Prefer Goblin Mini for the leanest cost-aware route, and start a fresh task with Goblin Crew when stronger Sol-based exploration or strategic judgment is needed.
+
 ## Compatibility
 
 Goblin Crew is designed around these GPT-5.6 configurations:
