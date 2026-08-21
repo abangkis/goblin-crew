@@ -1,6 +1,6 @@
 # Goblin Crew
 
-Goblin Crew is a cost-aware multi-agent coordination skill for Codex. It keeps short, clear work in the main task and delegates only when a focused Scout, Worker, or Smart Worker can improve the outcome enough to justify the coordination overhead.
+Goblin Crew is a cost-aware multi-agent coordination skill for Codex. It keeps short, clear work in the main task and delegates only when an Explorer, Tracker, Builder, Execution Specialist, or Strategist can improve the outcome enough to justify the coordination overhead.
 
 Its core rule is simple:
 
@@ -10,12 +10,12 @@ Its core rule is simple:
 
 | Role | Model and effort | Best used for |
 | --- | --- | --- |
-| Coordinator | Sol Medium | Understand the goal, choose the route, preserve authorization boundaries, and verify the final result |
-| Exploratory Scout | Sol Low | Read-only discovery when the problem or scope is unclear |
-| Targeted Scout | Luna XHigh | Bounded read-only fact gathering in a known search area |
-| Worker | Luna XHigh | Clear, routine, nontrivial implementation |
-| Execution Smart Worker | Luna Max | Difficult, quality-first execution with clear scope and acceptance criteria |
-| Strategic Smart Worker | Sol High | Ambiguous, architectural, high-risk, or trade-off-heavy work |
+| Crew Captain | Sol Medium | Understand the goal, choose the route, preserve authorization boundaries, and verify the final result |
+| Explorer | Sol Low | Read-only discovery when the problem or scope is unclear |
+| Tracker | Luna XHigh | Bounded read-only fact gathering in a known search area |
+| Builder | Luna XHigh | Clear, routine, nontrivial implementation |
+| Execution Specialist | Luna Max | Difficult, quality-first execution with clear scope and acceptance criteria |
+| Strategist | Sol High | Ambiguous, architectural, high-risk, or trade-off-heavy work |
 
 Goblin Crew does not delegate merely because it was invoked. Short, clear, low-risk, or already-verified work stays in the main task.
 
@@ -60,17 +60,24 @@ You may write the task in any language. The skill instructions are in English, b
 - One authoritative final readback instead of repeated polling.
 - Leaf subagents that do not recursively delegate.
 
-## Switching Coordination Skills
+## Session Mode and Switching
 
-The recommended practice is to start a new Codex task when switching between [Goblin Mini](https://github.com/abangkis/goblin-mini) and [Goblin Crew](https://github.com/abangkis/goblin-crew). A fresh task gives the new skill a clean coordination context and makes its routing decisions easier to understand.
+Invoke Goblin Crew once to activate Crew mode for subsequent work in the same task:
 
-Switching skills inside an existing task is still possible: explicitly invoke the desired skill in a later prompt. Be aware that:
+```text
+$goblin-crew
+Complete the following work: ...
+```
 
-- The main task model does not change automatically.
-- Existing context, evidence, and earlier routing decisions remain in the task and may influence the new route.
-- Invoking both skills in the same prompt can create ambiguous routing because their policies overlap but select different Scout and Smart Worker configurations.
+Later prompts can focus on the work without repeating the invocation. Goblin Crew marks each final report with:
 
-Use only one coordination skill per prompt. Prefer Goblin Mini for the leanest cost-aware route, and start a fresh task with Goblin Crew when stronger Sol-based exploration or strategic judgment is needed.
+```text
+Active Goblin Mode: CREW — switch with $goblin-mini.
+```
+
+Invoke `$goblin-mini` once to switch modes. The latest explicit invocation or mode marker wins; the policies are never combined. Existing context and trustworthy evidence remain available across switches, but the inactive routing policy is ignored. If compaction removes the marker, invoke the desired skill once again.
+
+Do not invoke both skills in one prompt. A fresh task remains useful when you want completely clean context, but it is not required for ordinary mode switching.
 
 ## Compatibility
 
@@ -79,7 +86,7 @@ Goblin Crew is designed around these GPT-5.6 configurations:
 - `gpt-5.6-sol`: low, medium, and high reasoning.
 - `gpt-5.6-luna`: xhigh and max reasoning.
 
-The main task model must be selected by the user or host. A skill cannot change the effective model of its own main task. When an exact delegated model or effort is unavailable, Goblin Crew instructs the Coordinator not to silently substitute another configuration.
+The main task model must be selected by the user or host. A skill cannot change the effective model of its own main task. When an exact delegated model or effort is unavailable, Goblin Crew instructs the Crew Captain not to silently substitute another configuration.
 
 ## Structure
 

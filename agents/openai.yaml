@@ -1,4 +1,6 @@
 interface:
   display_name: "Goblin Crew"
   short_description: "Coordinate work across the right Codex agents"
-  default_prompt: "Use $goblin-crew to complete this task through the fastest safe execution path."
+  default_prompt: "Use $goblin-crew to activate Crew mode until I invoke $goblin-mini, then complete the following work:"
+policy:
+  allow_implicit_invocation: true

@@ -37,7 +37,7 @@ Report: changes, commands, results, evidence, and residual risk.
 Work only on the stated scope and delta. Trust listed successful evidence while
 its relevant inputs remain unchanged. Do not repeat passing investigation,
 tests, lint, builds, or deployments without a concrete reason. Use canonical
-tooling. Do not create subagents. Stop and return to the Coordinator when a
+tooling. Do not create subagents. Stop and return to the Crew Captain when a
 material decision falls outside the brief.
 ```
 
@@ -78,7 +78,7 @@ After an automatic rollback, inspect the resulting state. Do not rebuild or reva
 
 ## Push, Deploy, Poll, and Readback
 
-- Keep approval-gated or policy-sensitive actions with the Coordinator when possible.
+- Keep approval-gated or policy-sensitive actions with the Crew Captain when possible.
 - Commit and push once after the validation gate passes.
 - Use canonical deployment tooling on the first attempt.
 - Poll only genuinely asynchronous operations without an authoritative completion signal.

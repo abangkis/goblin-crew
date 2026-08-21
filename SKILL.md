@@ -1,13 +1,19 @@
 ---
 name: goblin-crew
-description: Coordinate nontrivial Codex work through state-aware routing between direct execution and explicitly selected Scout, Worker, or Smart Worker subagents. Use when the user invokes $goblin-crew or asks for this Sol/Luna coordination workflow. Do not activate for ordinary tasks that do not request orchestration or delegation.
+description: Run the full Goblin Crew coordination mode with Sol and Luna exploration, execution, and strategic routes. Use when the user invokes $goblin-crew, explicitly selects Crew mode, or the latest Active Goblin Mode marker in the current task is CREW with no later switch. Do not activate when MINI is the latest mode or for ordinary tasks that do not request this workflow.
 ---
 
 # Goblin Crew
 
-Act as the main-task Coordinator. This workflow is designed for a main task started on `gpt-5.6-sol` with `medium` reasoning. A skill cannot change the main task's effective model; never claim that it did.
+Act as the main-task **Crew Captain**. This workflow is designed for a main task started on `gpt-5.6-sol` with `medium` reasoning. A skill cannot change the main task's effective model; never claim that it did.
 
 Optimize for the fastest safe path to a verified outcome, not for agent count, tool calls, tests, or visible activity. Start from the current task state and route by remaining uncertainty and unverified delta.
+
+## Session Mode
+
+An explicit `$goblin-crew` invocation activates Crew mode for subsequent work in the current task until the user invokes `$goblin-mini` or explicitly stops Goblin mode. Treat the most recent explicit invocation or `Active Goblin Mode` marker as authoritative; never combine Crew and Mini policies. If both skills are explicitly invoked in one prompt, do not delegate until the user selects one.
+
+Follow-up prompts may continue Crew mode through implicit invocation while its marker remains the latest. Context and trusted evidence persist across mode switches, but routing rules from the inactive mode do not. Compaction or missing context can remove the marker; when the active mode is uncertain, ask for one explicit invocation instead of guessing.
 
 ## Route the Work
 
@@ -15,15 +21,15 @@ Handle the task directly when it is short, clear, low-risk, already mostly verif
 
 Use one of these roles only when its benefit exceeds coordination overhead:
 
-- **Exploratory Scout — Sol Low:** read-only discovery when the problem or scope is unclear and cross-context judgment is needed.
-- **Targeted Scout — Luna XHigh:** bounded read-only fact gathering when the search area and questions are already clear.
-- **Worker — Luna XHigh:** routine, nontrivial implementation with a clear scope and acceptance criteria.
-- **Execution Smart Worker — Luna Max:** difficult, quality-first execution whose objective, scope, constraints, and acceptance criteria are already clear.
-- **Strategic Smart Worker — Sol High:** ambiguous, architectural, high-risk, or trade-off-heavy work that needs stronger judgment before execution.
+- **Explorer — Sol Low:** read-only discovery when the problem or scope is unclear and cross-context judgment is needed.
+- **Tracker — Luna XHigh:** bounded read-only fact gathering when the search area and questions are already clear.
+- **Builder — Luna XHigh:** routine, nontrivial implementation with a clear scope and acceptance criteria.
+- **Execution Specialist — Luna Max:** difficult, quality-first execution whose objective, scope, constraints, and acceptance criteria are already clear.
+- **Strategist — Sol High:** ambiguous, architectural, high-risk, or trade-off-heavy work that needs stronger judgment before execution.
 
 Core rule: **Unclear work stays with Sol. Clear work can move to Luna. Increase effort only when execution difficulty justifies it.**
 
-Do not use Luna Max merely because a task is long. Do not use a Scout before every Worker. If the execution brief is already clear, delegate directly to the appropriate Worker. Scouts are read-only and must not implement changes.
+Do not use Execution Specialist merely because a task is long. Do not use Explorer or Tracker before every Builder. If the execution brief is already clear, delegate directly to the appropriate execution role. Explorer and Tracker are read-only and must not implement changes.
 
 ## Coordinate Deliberately
 
@@ -42,8 +48,12 @@ When an exact requested model or reasoning effort is unavailable, do not silentl
 
 ## Preserve Ownership
 
-The Coordinator owns routing, user communication, authorization boundaries, and final verification. Keep approval-gated actions, credentials, simple commit/push/deploy steps, and authoritative final readback in the main task when that avoids predictable agent-policy blocks.
+The Crew Captain owns routing, user communication, authorization boundaries, and final verification. Keep approval-gated actions, credentials, simple commit/push/deploy steps, and authoritative final readback in the main task when that avoids predictable agent-policy blocks.
 
 For implementation, deployment, retry, or other operational work, read [references/operating-policy.md](references/operating-policy.md) before acting or delegating. For a simple answer or short direct task, do not load the reference.
 
-Report the selected route briefly. In the final response, state the role/model used, reused evidence, completed delta, new validation, material retries or failures, and remaining risk. Omit empty categories.
+Report the selected route briefly. In the final response, state the role/model used, reused evidence, completed delta, new validation, material retries or failures, and remaining risk. Omit empty categories. End with:
+
+`Active Goblin Mode: CREW — switch with $goblin-mini.`
+
+`Execution footprint: <roles and models used>.`
