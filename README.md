@@ -4,11 +4,11 @@ Goblin Crew is a cost-aware multi-agent coordination skill for Codex. It keeps s
 
 Its core rule is simple:
 
-> Unclear work stays with Sol. Clear work can move to Luna. Increase effort only when execution difficulty justifies it.
+> Unclear work stays with Sol-target roles. Clear work can move to Luna-target roles. Increase effort only when execution difficulty justifies it.
 
 ## Routing
 
-| Role | Model and effort | Best used for |
+| Role | Design target (not runtime evidence) | Best used for |
 | --- | --- | --- |
 | Crew Captain | Sol Medium | Understand the goal, choose the route, preserve authorization boundaries, and verify the final result |
 | Explorer | Sol Low | Read-only discovery when the problem or scope is unclear |
@@ -79,9 +79,27 @@ Invoke `$goblin-mini` once to switch modes. The latest explicit invocation or mo
 
 Do not invoke both skills in one prompt. A fresh task remains useful when you want completely clean context, but it is not required for ordinary mode switching.
 
+## Runtime Provenance
+
+Sol and Luna labels are role design targets, not proof of the model or provider that actually processed a request. Goblin Crew separates:
+
+- the Goblin role profile;
+- the runtime requested from the host or delegation tool; and
+- the actual runtime confirmed by authoritative metadata.
+
+For example, when authoritative session metadata confirms both model and provider:
+
+```text
+Goblin role profile: Crew Captain / Sol Medium design target.
+Requested runtime: inherited main task.
+Actual runtime: stealth/ox-alpha via OpenRouter.
+```
+
+If runtime metadata is unavailable, Goblin Crew reports the actual runtime as unverified. It never infers OpenAI, Sol, Luna, or another provider/model from a role label or requested override.
+
 ## Compatibility
 
-Goblin Crew is designed around these GPT-5.6 configurations:
+Goblin Crew uses these GPT-5.6 design targets:
 
 - `gpt-5.6-sol`: low, medium, and high reasoning.
 - `gpt-5.6-luna`: xhigh and max reasoning.
